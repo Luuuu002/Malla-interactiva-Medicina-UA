@@ -2,7 +2,7 @@
 body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   background-color: #fff0f7;
-  color: #4a002e;
+  color: #2b0018;
   padding: 12px 16px 24px;
   margin: 0;
 }
@@ -11,18 +11,18 @@ h1 {
   text-align: center;
   color: #ff66a3;
   margin: 8px 0 6px;
-  font-size: 2em;
+  font-size: 1.9em;
 }
 
 h2, h3 {
   color: #cc0052;
-  font-size: 1em;
+  font-size: 0.95em;
 }
 
 /* === Porcentaje de avance centrado === */
 #avance {
   text-align: center;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
 #avance h2 {
@@ -32,7 +32,7 @@ h2, h3 {
   gap: 6px;
   color: #cc0052;
   font-weight: bold;
-  font-size: 1.05em;
+  font-size: 1em;
   margin-bottom: 8px;
 }
 
@@ -47,7 +47,7 @@ h2, h3 {
   width: 82%;
   max-width: 1120px;
   margin: 0 auto;
-  height: 18px;
+  height: 16px;
   background-color: #ffd6e8;
   border-radius: 999px;
   overflow: hidden;
@@ -68,8 +68,8 @@ h2, h3 {
   background-color: #ff66a3;
   color: white;
   border: none;
-  padding: 8px 14px;
-  font-size: 0.85em;
+  padding: 7px 13px;
+  font-size: 0.8em;
   font-weight: 600;
   cursor: pointer;
   border-radius: 6px;
@@ -87,8 +87,8 @@ h2, h3 {
   background-color: #ff66a3;
   color: white;
   border: none;
-  padding: 8px 14px;
-  font-size: 0.85em;
+  padding: 7px 13px;
+  font-size: 0.8em;
   font-weight: 600;
   cursor: pointer;
   border-radius: 6px;
@@ -106,7 +106,7 @@ h2, h3 {
   flex-wrap: nowrap;
   align-items: flex-start;
   justify-content: flex-start;
-  gap: 22px;
+  gap: 18px;
   overflow-x: auto;
   width: 100%;
   max-width: none;
@@ -121,10 +121,10 @@ h2, h3 {
 }
 
 .anio > h2 {
-  margin: 0 0 10px;
+  margin: 0 0 8px;
   color: #cc0052;
   font-weight: 800;
-  font-size: 0.92em;
+  font-size: 0.85em;
   text-transform: uppercase;
   letter-spacing: 0.5px;
   text-align: center;
@@ -136,68 +136,70 @@ h2, h3 {
   flex-direction: row;
   flex-wrap: nowrap;
   align-items: stretch;
-  gap: 10px;
+  gap: 8px;
   position: relative;
 }
 
 /* === Tarjeta / columna de semestre === */
 .semestre {
   background-color: #ffe8f2;
-  border-radius: 12px;
-  padding: 10px 8px;
+  border-radius: 11px;
+  padding: 8px 6px;
   box-shadow: 0 2px 6px rgba(204, 0, 82, 0.05);
-  width: 132px;
-  min-width: 132px;
+  width: 124px;
+  min-width: 124px;
   flex-shrink: 0;
   box-sizing: border-box;
 }
 
 .semestre > h3 {
-  font-size: 0.78em;
+  font-size: 0.72em;
   font-weight: 700;
-  margin: 0 0 10px;
+  margin: 0 0 8px;
   text-align: center;
   color: #cc0052;
 }
 
-/* Ajuste para semestres de años 6 y 7 (semestres 11-12 y 13-14) */
+/* Semestres 11-12 (6.º año) y 13-14 (7.º año) */
 .anio.anio6 .semestre,
 .anio.anio7 .semestre {
-  width: 146px;
-  min-width: 146px;
-  min-height: 320px;
+  width: 142px;
+  min-width: 142px;
+  min-height: 310px;
 }
 
 /* === Lista vertical de ramos dentro del semestre === */
 .grid-asignaturas {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 8px;
+  align-items: flex-start;
+  gap: 7px;
+  width: 100%;
 }
 
 /* === Ramo / asignatura === */
 .asignatura {
   background-color: #ffffff;
   border: 1px solid #ffd1e6;
-  padding: 7px 6px;
-  border-radius: 9px;
+  padding: 6px 5px;
+  border-radius: 8px;
   position: relative;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
   transition: background-color 0.25s ease, transform 0.15s ease;
-  font-size: 0.72em;
+  font-size: 0.64em;
   text-align: center;
   white-space: normal;
-  line-height: 1.2em;
+  line-height: 1.15em;
   word-break: break-word;
   width: 100%;
-  min-height: 58px;
+  min-height: 54px;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   cursor: pointer;
+  color: #1f1f1f;
 }
 
 .asignatura:hover {
@@ -206,58 +208,79 @@ h2, h3 {
 
 .asignatura h4 {
   margin: 0;
-  font-size: 1em;
+  font-size: 0.98em;
   font-weight: 700;
   white-space: normal;
-  line-height: 1.18em;
+  line-height: 1.14em;
   word-break: break-word;
+  color: #1f1f1f;
 }
 
 .asignatura small {
   display: block;
-  font-size: 0.78em;
-  color: #999;
+  font-size: 0.76em;
+  color: #7a7a7a;
+  font-weight: 400;
   margin-top: 2px;
 }
 
 /* === Estados del ramo === */
 .asignatura.completado {
-  background-color: #ff66a3;
-  color: #ffffff;
-  border-color: #ff4d94;
-  opacity: 0.95;
+  background-color: #ff99c8;
+  color: #1f1f1f;
+  border-color: #ff80bf;
+  opacity: 0.96;
 }
 
 .asignatura.completado h4 {
   text-decoration: line-through;
-  color: #ffffff;
+  font-weight: 700;
+  color: #1f1f1f;
 }
 
-.asignatura.completado small,
+.asignatura.completado small {
+  color: #4a2a3a;
+  font-weight: 400;
+}
+
 .asignatura.completado .nota-mostrada {
-  color: #fff5fa;
+  color: #1f1f1f;
+  font-weight: 400;
+}
+
+.asignatura.completado .nota-label {
+  font-weight: 400;
+}
+
+.asignatura.completado .nota-valor {
+  font-weight: 700;
+  color: #111111;
 }
 
 .asignatura.cursando {
-  background-color: #ffb3d9;
-  border-color: #ff80bf;
+  background-color: #ffd6e8;
+  border-color: #ffb3d9;
 }
 
 .asignatura.bloqueado {
   background-color: #f7f7f7;
   border-color: #e2e2e2;
-  color: #888;
-  opacity: 0.65;
+  color: #777777;
+  opacity: 0.68;
   cursor: not-allowed;
 }
 
-/* === Ramos anuales largos (Medicina Interna e Internados en 6.º y 7.º año) === */
+.asignatura.bloqueado h4 {
+  color: #666666;
+}
+
+/* === Ramos anuales largos: cubren ambos semestres del año (gap: 8px) === */
 .asignatura.anual,
 .asignatura.med-interna,
 .asignatura.internado {
-  width: calc(200% + 10px) !important;
+  width: calc(200% + 20px) !important;
   max-width: none !important;
-  min-height: 64px;
+  min-height: 60px;
   z-index: 2;
 }
 
@@ -278,10 +301,14 @@ h2, h3 {
 }
 
 .nota-mostrada {
-  font-size: 0.82em;
-  font-weight: 600;
-  color: #4a002e;
+  font-size: 0.8em;
+  font-weight: 400;
+  color: #1f1f1f;
   margin-top: 3px;
+}
+
+.nota-valor {
+  font-weight: 700;
 }
 
 .nota-button {
@@ -307,20 +334,20 @@ h2, h3 {
 #footer {
   text-align: center;
   margin-top: 16px;
-  font-size: 0.8em;
+  font-size: 0.78em;
   color: #888;
 }
 
 #footer h3 {
   margin: 0;
-  font-size: 1.1em;
+  font-size: 1.05em;
   color: #ff66a3;
 }
 
 #promedio-general {
   text-align: center;
-  margin: 18px auto 10px;
-  font-size: 0.95em;
+  margin: 16px auto 10px;
+  font-size: 0.9em;
   font-weight: bold;
   color: #cc0052;
 }
