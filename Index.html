@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>✨🩺 medicina UA ⚕️✨</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Pantalla de autenticación -->
+  <div id="auth-modal" class="auth-modal" style="display: flex;">
+    <div class="auth-modal-content">
+      <h3>Inicia sesión para continuar</h3>
+      <p class="auth-subtitle">
+        Accede a tu cuenta para ver y guardar tu progreso en la malla
+      </p>
+
+      <button type="button" class="btn-google" onclick="loginConGoogle()">
+        Continuar con Google
+      </button>
+
+      <div class="auth-divider">
+        <span>o con correo</span>
+      </div>
+
+      <form id="email-auth-form" onsubmit="manejarAuthCorreo(event)">
+        <input
+          type="email"
+          id="auth-email"
+          placeholder="Correo electrónico"
+          autocomplete="email"
+          required
+        />
+
+        <input
+          type="password"
+          id="auth-password"
+          placeholder="Contraseña (mín. 6 caracteres)"
+          autocomplete="current-password"
+          minlength="6"
+          required
+        />
+
+        <div class="auth-actions">
+          <button
+            type="submit"
+            id="btn-login-email"
+            onclick="modoAuth='login'"
+          >
+            Entrar
+          </button>
+
+          <button
+            type="submit"
+            id="btn-register-email"
+            onclick="modoAuth='register'"
+          >
+            Crear cuenta
+          </button>
+        </div>
+      </form>
+
+      <p id="auth-error" class="auth-error" role="alert" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <!-- Contenido principal: solo visible después de iniciar sesión -->
+  <main id="contenido-malla" style="display: none;">
+
+    <!-- Botones superiores -->
+    <button id="reset-btn" onclick="resetearMalla()">
+      Resetear Malla
+    </button>
+    <button id="logout-btn" type="button" onclick="cerrarSesion()">
+      Cerrar sesión
+    </button>
+
+    <!-- Título principal -->
+    <h1>✨🩺 Medicina UA 🥼✨</h1>
+
+    <p class="creador" style="text-align: center;">
+      Creada por Luciana Pardal Álvarez
+      <span class="corazon">💖</span>
+    </p>
+
+    <!-- Avance -->
+    <div id="avance">
+      <h2>
+        Porcentaje de avance:
+        <span id="porcentaje">0%</span>
+      </h2>
+
+      <div class="barra">
+        <div class="progreso"></div>
+      </div>
+    </div>
+
+    <!-- Contenedor de malla -->
+    <div id="malla-container"></div>
+
+    <!-- Promedio general -->
+    <div id="promedio-general">
+      Promedio general: <span>—</span>
+    </div>
+
+  </main>
+
+  <!-- Firebase SDK (Compat) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <!-- Script principal -->
+  <script src="script.js"></script>
+
+</body>
+</html>
