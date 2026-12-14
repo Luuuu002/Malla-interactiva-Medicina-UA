@@ -60,7 +60,6 @@ function actualizarUIAuth(mostrarMalla = false) {
   }
 }
 
-// Ocultar la malla inmediatamente al iniciar
 actualizarUIAuth(false);
 
 // --------------------------------------------------
@@ -209,7 +208,6 @@ async function cargarEstadosGuardados(generacion = generacionCarga) {
       return true;
     }
 
-    // Recuperar progreso del sistema anterior, si existe
     const referenciaAntigua = db.collection("progresoMalla").doc(usuario.uid);
     const documentoAntiguo = await referenciaAntigua.get();
 
@@ -395,6 +393,70 @@ function mostrarErrorAuth(mensaje) {
 }
 
 // --------------------------------------------------
+// HELPERS DE FORMATO Y RAMOS ANUALES
+// --------------------------------------------------
+
+function obtenerAreaFormacion(asignatura) {
+  return (
+    asignatura.areaFormacion ||
+    asignatura.area ||
+    asignatura.formacion ||
+    asignatura.categoria ||
+    ""
+  );
+}
+
+function esMedicinaInterna(asignatura) {
+  const nombre = String(asignatura.nombre || "").toLowerCase().trim();
+  const id = String(asignatura.id || "").toLowerCase();
+  return (
+    asignatura.medInterna === true ||
+    nombre === "medicina interna" ||
+    id.includes("medicina-interna") ||
+    id.includes("medicina_interna")
+  );
+}
+
+function esInternado(asignatura) {
+  const nombre = String(asignatura.nombre || "").toLowerCase().trim();
+  const id = String(asignatura.id || "").toLowerCase();
+  return (
+    asignatura.internado === true ||
+    nombre.startsWith("internado") ||
+    id.includes("internado")
+  );
+}
+
+function esRamoAnual(asignatura) {
+  const sem = Array.isArray(asignatura.semestre)
+    ? asignatura.semestre[0]
+    : asignatura.semestre;
+
+  return (
+    asignatura.anual === true ||
+    esMedicinaInterna(asignatura) ||
+    esInternado(asignatura) ||
+    sem === 5 ||
+    sem === 11 ||
+    sem === 13
+  );
+}
+
+function tieneNotaValida(notaValor) {
+  if (notaValor === undefined || notaValor === null || String(notaValor).trim() === "") {
+    return false;
+  }
+  const num = parseFloat(notaValor);
+  return !isNaN(num) && num >= 1 && num <= 7;
+}
+
+function formatearNota(notaValor) {
+  const num = parseFloat(notaValor);
+  if (isNaN(num)) return "";
+  return num.toFixed(1);
+}
+
+// --------------------------------------------------
 // RENDERIZAR LA MALLA CURRICULAR
 // --------------------------------------------------
 
@@ -408,132 +470,168 @@ function renderMalla() {
   const anios = {};
 
   asignaturas.forEach((asignatura) => {
-    const anio = Math.ceil(asignatura.semestre / 2);
+    const semInicial = Array.isArray(asignatura.semestre)
+      ? asignatura.semestre[0]
+      : asignatura.semestre;
+    const anio = Math.ceil(semInicial / 2);
 
     if (!anios[anio]) {
       anios[anio] = {};
     }
 
-    if (!anios[anio][asignatura.semestre]) {
-      anios[anio][asignatura.semestre] = [];
+    if (!anios[anio][semInicial]) {
+      anios[anio][semInicial] = [];
     }
 
-    anios[anio][asignatura.semestre].push(asignatura);
+    anios[anio][semInicial].push(asignatura);
   });
 
-  Object.keys(anios).forEach((anio) => {
-    const columnaAnio = document.createElement("div");
-    columnaAnio.className = `anio anio${anio}`;
+  Object.keys(anios)
+    .sort((a, b) => Number(a) - Number(b))
+    .forEach((anio) => {
+      const columnaAnio = document.createElement("div");
+      columnaAnio.className = `anio anio${anio}`;
 
-    const tituloAnio = document.createElement("h2");
-    tituloAnio.textContent = `Año ${anio}`;
-    columnaAnio.appendChild(tituloAnio);
+      const tituloAnio = document.createElement("h2");
+      tituloAnio.textContent = `Año ${anio}`;
+      columnaAnio.appendChild(tituloAnio);
 
-    const gridSemestres = document.createElement("div");
-    gridSemestres.className = "grid-anio";
+      const gridSemestres = document.createElement("div");
+      gridSemestres.className = "grid-anio";
 
-    Object.keys(anios[anio]).forEach((semestre) => {
-      const columnaSemestre = document.createElement("div");
-      columnaSemestre.className = "semestre";
+      // Asegura que los dos semestres de cada año existan en orden
+      const primerSemestre = (Number(anio) - 1) * 2 + 1;
+      const segundoSemestre = primerSemestre + 1;
+      const semestresDelAnio = [primerSemestre, segundoSemestre].filter(
+        (s) => anios[anio][s]
+      );
 
-      const tituloSemestre = document.createElement("h3");
-      tituloSemestre.textContent = `Semestre ${semestre}`;
-      columnaSemestre.appendChild(tituloSemestre);
+      semestresDelAnio.forEach((semestre) => {
+        const columnaSemestre = document.createElement("div");
+        columnaSemestre.className = "semestre";
 
-      anios[anio][semestre].forEach((asignatura) => {
-        const estado = estados[asignatura.id] || {
-          completado: false,
-          nota: ""
-        };
+        const tituloSemestre = document.createElement("h3");
+        tituloSemestre.textContent = `Semestre ${semestre}`;
+        columnaSemestre.appendChild(tituloSemestre);
 
-        const bloqueado = tienePrerrequisitoNoCompletado(asignatura);
+        const listaAsignaturas = document.createElement("div");
+        listaAsignaturas.className = "grid-asignaturas";
 
-        const tarjeta = document.createElement("div");
-        tarjeta.className = "asignatura";
+        anios[anio][semestre].forEach((asignatura) => {
+          const estado = estados[asignatura.id] || {
+            completado: false,
+            nota: ""
+          };
 
-        if (estado.completado) {
-          tarjeta.classList.add("completado");
-        }
+          const bloqueado = tienePrerrequisitoNoCompletado(asignatura);
+          const areaTexto = obtenerAreaFormacion(asignatura);
+          const mostrarNota = estado.completado && tieneNotaValida(estado.nota);
 
-        if (bloqueado) {
-          tarjeta.classList.add("bloqueado");
-        }
+          const tarjeta = document.createElement("div");
+          tarjeta.className = "asignatura";
 
-        if (!bloqueado && !estado.completado) {
-          tarjeta.classList.add("cursando");
-        }
+          if (esMedicinaInterna(asignatura)) {
+            tarjeta.classList.add("med-interna", "anual");
+          } else if (esInternado(asignatura)) {
+            tarjeta.classList.add("internado", "anual");
+          } else if (esRamoAnual(asignatura)) {
+            tarjeta.classList.add("anual");
+          }
 
-        tarjeta.innerHTML = `
-          <div class="nombre-asignatura">${asignatura.nombre}</div>
-          <div class="acciones-asignatura">
-            <button class="btn-nota" type="button">Nota</button>
-            <span class="nota-mostrada">${estado.nota || ""}</span>
-          </div>
-          <input
-            class="nota"
-            type="number"
-            min="1"
-            max="7"
-            step="0.1"
-            placeholder="Nota"
-            value="${estado.nota || ""}"
-          />
-        `;
+          if (estado.completado) {
+            tarjeta.classList.add("completado");
+          } else if (bloqueado) {
+            tarjeta.classList.add("bloqueado");
+          } else {
+            tarjeta.classList.add("cursando");
+          }
 
-        const botonNota = tarjeta.querySelector(".btn-nota");
-        const inputNota = tarjeta.querySelector(".nota");
+          tarjeta.innerHTML = `
+            <h4>${asignatura.nombre}</h4>
+            ${areaTexto ? `<small>${areaTexto}</small>` : ""}
+            ${
+              mostrarNota
+                ? `<div class="nota-mostrada">Nota: ${formatearNota(estado.nota)}</div>`
+                : ""
+            }
+            <input
+              class="nota"
+              type="number"
+              min="1"
+              max="7"
+              step="0.1"
+              placeholder="Nota (1.0-7.0)"
+              value="${estado.nota || ""}"
+            />
+          `;
 
-        botonNota.addEventListener("click", (event) => {
-          event.stopPropagation();
-          inputNota.classList.toggle("visible");
-          inputNota.focus();
+          const inputNota = tarjeta.querySelector(".nota");
+
+          if (!bloqueado) {
+            tarjeta.addEventListener("click", (event) => {
+              if (event.target === inputNota) return;
+
+              // Si ya está completado, al tocarlo se desmarca para poder re-editar si se desea
+              if (estado.completado) {
+                estados[asignatura.id].completado = false;
+                guardarEstado();
+                renderMalla();
+                return;
+              }
+
+              // Si aún no está completado, pide/valida nota entre 1.0 y 7.0 para aprobar
+              if (!tieneNotaValida(estados[asignatura.id].nota)) {
+                inputNota.classList.add("visible");
+                inputNota.focus();
+                return;
+              }
+
+              estados[asignatura.id].completado = true;
+              guardarEstado();
+              renderMalla();
+            });
+
+            inputNota.addEventListener("click", (event) => {
+              event.stopPropagation();
+            });
+
+            inputNota.addEventListener("keydown", (event) => {
+              if (event.key === "Enter") {
+                event.preventDefault();
+                if (tieneNotaValida(inputNota.value)) {
+                  estados[asignatura.id].nota = formatearNota(inputNota.value);
+                  estados[asignatura.id].completado = true;
+                  guardarEstado();
+                  renderMalla();
+                } else {
+                  alert("Ingresa una nota válida entre 1.0 y 7.0.");
+                }
+              }
+            });
+
+            inputNota.addEventListener("change", () => {
+              if (tieneNotaValida(inputNota.value)) {
+                estados[asignatura.id].nota = formatearNota(inputNota.value);
+                estados[asignatura.id].completado = true;
+                guardarEstado();
+                renderMalla();
+              } else if (String(inputNota.value).trim() !== "") {
+                alert("Ingresa una nota válida entre 1.0 y 7.0.");
+                inputNota.value = estados[asignatura.id].nota || "";
+              }
+            });
+          }
+
+          listaAsignaturas.appendChild(tarjeta);
         });
 
-        if (!bloqueado) {
-          tarjeta.addEventListener("click", (event) => {
-            if (
-              event.target === inputNota ||
-              event.target === botonNota
-            ) {
-              return;
-            }
-
-            const nota = parseFloat(estados[asignatura.id].nota);
-
-            if (isNaN(nota) || nota < 1 || nota > 7) {
-              alert("Debes ingresar una nota válida entre 1.0 y 7.0.");
-              inputNota.classList.add("visible");
-              inputNota.focus();
-              return;
-            }
-
-            estados[asignatura.id].completado =
-              !estados[asignatura.id].completado;
-
-            guardarEstado();
-            renderMalla();
-          });
-
-          inputNota.addEventListener("input", () => {
-            estados[asignatura.id].nota = inputNota.value;
-
-            const notaMostrada = tarjeta.querySelector(".nota-mostrada");
-            notaMostrada.textContent = inputNota.value;
-
-            guardarEstado();
-            actualizarAvance();
-          });
-        }
-
-        columnaSemestre.appendChild(tarjeta);
+        columnaSemestre.appendChild(listaAsignaturas);
+        gridSemestres.appendChild(columnaSemestre);
       });
 
-      gridSemestres.appendChild(columnaSemestre);
+      columnaAnio.appendChild(gridSemestres);
+      contenedor.appendChild(columnaAnio);
     });
-
-    columnaAnio.appendChild(gridSemestres);
-    contenedor.appendChild(columnaAnio);
-  });
 
   actualizarAvance();
 }
@@ -583,9 +681,8 @@ function actualizarAvance() {
   }
 
   const notas = Object.values(estados)
-    .filter((estado) => estado.completado && estado.nota !== "")
-    .map((estado) => parseFloat(estado.nota))
-    .filter((nota) => !isNaN(nota));
+    .filter((estado) => estado.completado && tieneNotaValida(estado.nota))
+    .map((estado) => parseFloat(estado.nota));
 
   const promedio =
     notas.length > 0
