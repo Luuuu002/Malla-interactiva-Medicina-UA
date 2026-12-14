@@ -551,7 +551,7 @@ function renderMalla() {
             ${areaTexto ? `<small>${areaTexto}</small>` : ""}
             ${
               mostrarNota
-                ? `<div class="nota-mostrada">Nota: ${formatearNota(estado.nota)}</div>`
+                ? `<div class="nota-mostrada"><span class="nota-label">Nota:</span> <strong class="nota-valor">${formatearNota(estado.nota)}</strong></div>`
                 : ""
             }
             <input
