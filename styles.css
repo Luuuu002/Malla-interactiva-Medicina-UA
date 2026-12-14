@@ -3,14 +3,14 @@ body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   background-color: #fff0f7;
   color: #4a002e;
-  padding: 6px;
+  padding: 12px 16px 24px;
   margin: 0;
 }
 
 h1 {
   text-align: center;
   color: #ff66a3;
-  margin-bottom: 10px;
+  margin: 8px 0 6px;
   font-size: 2em;
 }
 
@@ -22,7 +22,7 @@ h2, h3 {
 /* === Porcentaje de avance centrado === */
 #avance {
   text-align: center;
-  margin-bottom: 16px;
+  margin-bottom: 18px;
 }
 
 #avance h2 {
@@ -32,7 +32,7 @@ h2, h3 {
   gap: 6px;
   color: #cc0052;
   font-weight: bold;
-  font-size: 1em;
+  font-size: 1.05em;
   margin-bottom: 8px;
 }
 
@@ -44,11 +44,12 @@ h2, h3 {
 
 /* === Barra de progreso === */
 .barra {
-  width: 80%;
+  width: 82%;
+  max-width: 1120px;
   margin: 0 auto;
-  height: 20px;
-  background-color: #ffb3d9;
-  border-radius: 10px;
+  height: 18px;
+  background-color: #ffd6e8;
+  border-radius: 999px;
   overflow: hidden;
 }
 
@@ -59,18 +60,19 @@ h2, h3 {
   transition: width 0.4s ease-in-out;
 }
 
-/* === Botón Reset y Cerrar Sesión === */
+/* === Botones superiores (Reset y Cerrar Sesión) === */
 #reset-btn {
-  position: absolute;
-  top: 20px;
-  left: 20px;
+  position: fixed;
+  top: 14px;
+  left: 14px;
   background-color: #ff66a3;
   color: white;
   border: none;
-  padding: 8px 16px;
-  font-size: 1em;
+  padding: 8px 14px;
+  font-size: 0.85em;
+  font-weight: 600;
   cursor: pointer;
-  border-radius: 5px;
+  border-radius: 6px;
   z-index: 999;
 }
 
@@ -79,16 +81,17 @@ h2, h3 {
 }
 
 #logout-btn {
-  position: absolute;
-  top: 20px;
-  right: 20px;
+  position: fixed;
+  top: 14px;
+  right: 14px;
   background-color: #ff66a3;
   color: white;
   border: none;
-  padding: 8px 16px;
-  font-size: 1em;
+  padding: 8px 14px;
+  font-size: 0.85em;
+  font-weight: 600;
   cursor: pointer;
-  border-radius: 5px;
+  border-radius: 6px;
   z-index: 999;
 }
 
@@ -96,183 +99,188 @@ h2, h3 {
   background-color: #e05590;
 }
 
-/* === Contenedor principal de malla (años lado a lado) === */
+/* === Contenedor principal de malla: todos los años en fila horizontal === */
 #malla-container {
   display: flex;
   flex-direction: row;
   flex-wrap: nowrap;
   align-items: flex-start;
-  gap: 16px;
+  justify-content: flex-start;
+  gap: 22px;
   overflow-x: auto;
-  max-width: 100%;
+  width: 100%;
+  max-width: none;
   margin: 0 auto;
-  padding-bottom: 12px;
+  padding: 6px 8px 16px;
+  box-sizing: border-box;
 }
 
 /* === Año académico === */
 .anio {
-  flex-shrink: 0;
-  margin-bottom: 14px;
+  flex: 0 0 auto;
 }
 
 .anio > h2 {
-  margin-bottom: 6px;
+  margin: 0 0 10px;
   color: #cc0052;
-  font-weight: bold;
-  font-size: 0.85em;
+  font-weight: 800;
+  font-size: 0.92em;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
   text-align: center;
-  padding-left: 0;
 }
 
-/* === Grid horizontal de semestres por año === */
+/* === Semestres de cada año lado a lado === */
 .grid-anio {
   display: flex;
   flex-direction: row;
-  gap: 4px;
-  overflow-x: auto;
   flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 10px;
+  position: relative;
 }
 
-/* Ajuste de ancho y altura para semestres de años 6 y 7 */
-.anio.anio6 .semestre,
-.anio.anio7 .semestre {
-  min-width: 92px;
-  max-width: 96px;
-  min-height: 300px;
-}
-
-/* === Semestre === */
+/* === Tarjeta / columna de semestre === */
 .semestre {
-  background-color: #ffe5f0;
-  border-radius: 10px;
-  padding: 5px;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
-  min-width: 102px;
-  max-width: 111px;
+  background-color: #ffe8f2;
+  border-radius: 12px;
+  padding: 10px 8px;
+  box-shadow: 0 2px 6px rgba(204, 0, 82, 0.05);
+  width: 132px;
+  min-width: 132px;
   flex-shrink: 0;
+  box-sizing: border-box;
 }
 
 .semestre > h3 {
-  font-size: 0.58em;
-  margin: 2px 0 4px;
+  font-size: 0.78em;
+  font-weight: 700;
+  margin: 0 0 10px;
   text-align: center;
   color: #cc0052;
 }
 
-/* === Grid de asignaturas === */
+/* === Lista vertical de ramos dentro del semestre === */
 .grid-asignaturas {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 3px;
+  gap: 8px;
 }
 
-/* === Asignaturas (general) === */
+/* === Ramo / asignatura === */
 .asignatura {
   background-color: #ffffff;
-  border: 1px solid #ffcccc;
-  padding: 4px;
-  border-radius: 8px;
+  border: 1px solid #ffd1e6;
+  padding: 7px 6px;
+  border-radius: 9px;
   position: relative;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-  transition: background-color 0.3s ease;
-  font-size: 0.6em;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  transition: background-color 0.25s ease, transform 0.15s ease;
+  font-size: 0.72em;
   text-align: center;
   white-space: normal;
-  line-height: 1.1em;
+  line-height: 1.2em;
   word-break: break-word;
-  width: 88px;
-  height: 49px;
-}
-
-/* Reducción para asignaturas de 1º a 5º año */
-.anio:not(.anio6):not(.anio7) .asignatura:not(.med-interna) {
-  width: 88px;
-  height: 49px;
-  font-size: 0.54em;
-  padding: 4px;
-}
-
-/* Ajuste para asignaturas de 6º y 7º año */
-.anio.anio6 .asignatura,
-.anio.anio7 .asignatura {
-  width: 84px !important;
-  min-height: auto;
-  font-size: 0.53em;
-  white-space: normal;
-  line-height: 1.2;
-  word-break: break-word;
+  width: 100%;
+  min-height: 58px;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  text-align: center;
-  margin-left: -0.5mm;
+  cursor: pointer;
 }
 
-/* Título de asignatura */
+.asignatura:hover {
+  transform: translateY(-1px);
+}
+
 .asignatura h4 {
   margin: 0;
   font-size: 1em;
+  font-weight: 700;
   white-space: normal;
-  line-height: 1.1em;
+  line-height: 1.18em;
   word-break: break-word;
 }
 
 .asignatura small {
   display: block;
-  font-size: 0.7em;
-  color: #888;
-  margin-top: 1px;
+  font-size: 0.78em;
+  color: #999;
+  margin-top: 2px;
 }
 
-/* === Estados === */
+/* === Estados del ramo === */
 .asignatura.completado {
   background-color: #ff66a3;
-  text-decoration: none;
-  opacity: 0.6;
-  cursor: default;
+  color: #ffffff;
+  border-color: #ff4d94;
+  opacity: 0.95;
 }
 
 .asignatura.completado h4 {
   text-decoration: line-through;
-  background-color: transparent;
+  color: #ffffff;
+}
+
+.asignatura.completado small,
+.asignatura.completado .nota-mostrada {
+  color: #fff5fa;
 }
 
 .asignatura.cursando {
   background-color: #ffb3d9;
+  border-color: #ff80bf;
 }
 
 .asignatura.bloqueado {
-  background-color: #fafafa;
-  border-color: #ddd;
-  opacity: 0.5;
+  background-color: #f7f7f7;
+  border-color: #e2e2e2;
+  color: #888;
+  opacity: 0.65;
   cursor: not-allowed;
 }
 
-/* === Input nota === */
+/* === Ramos anuales (como Medicina Interna y otros anuales) === */
+.asignatura.anual,
+.asignatura.med-interna {
+  width: calc(200% + 10px) !important;
+  max-width: none !important;
+  min-height: 62px;
+  z-index: 2;
+}
+
+/* === Internados === */
+.asignatura.internado {
+  width: 100% !important;
+  min-height: 132px;
+}
+
+/* === Notas === */
 .nota {
   display: none;
-  width: 100%;
-  padding: 4px;
+  width: 90%;
+  padding: 3px 4px;
   box-sizing: border-box;
   border: 1px solid #ccc;
   border-radius: 4px;
-  font-size: 0.8em;
+  font-size: 0.85em;
+  margin-top: 4px;
 }
 
 .nota.visible {
   display: block;
 }
 
-/* === Nota mostrada === */
 .nota-mostrada {
-  font-size: 0.7em;
+  font-size: 0.82em;
+  font-weight: 600;
   color: #4a002e;
   margin-top: 3px;
 }
 
-/* === Botón invisible de nota === */
 .nota-button {
   position: absolute;
   bottom: 4px;
@@ -284,7 +292,6 @@ h2, h3 {
   border-radius: 50%;
 }
 
-/* === Mostrar/ocultar sección nota === */
 .nota-section {
   display: none;
 }
@@ -293,43 +300,11 @@ h2, h3 {
   display: block;
 }
 
-/* === Medicina Interna centrada, más ancha y ajustada === */
-.asignatura.med-interna {
-  width: 206px !important;
-  min-height: auto;
-  margin: auto;
-  margin-left: 2mm;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  font-size: 0.53em;
-  white-space: normal;
-  line-height: 1.2;
-  word-break: break-word;
-}
-
-/* === Internados más verticales y múltiples líneas === */
-.asignatura.internado {
-  width: 84px !important;
-  min-height: 148px;
-  font-size: 0.53em;
-  white-space: normal;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  word-break: break-word;
-  line-height: 1.2;
-}
-
-/* === Footer === */
+/* === Footer y Promedio general === */
 #footer {
   text-align: center;
-  margin-top: 14px;
-  font-size: 0.75em;
+  margin-top: 16px;
+  font-size: 0.8em;
   color: #888;
 }
 
@@ -339,19 +314,12 @@ h2, h3 {
   color: #ff66a3;
 }
 
-/* === Promedio general al final === */
 #promedio-general {
   text-align: center;
-  margin-top: 20px;
-  font-size: 0.85em;
+  margin: 18px auto 10px;
+  font-size: 0.95em;
   font-weight: bold;
   color: #cc0052;
-}
-
-/* === Centrado horizontal para los semestres de 6° y 7° año === */
-.anio.anio6 .grid-anio,
-.anio.anio7 .grid-anio {
-  justify-content: center;
 }
 
 /* === Pantalla independiente de inicio de sesión === */
@@ -384,7 +352,7 @@ body:has(#auth-modal[style*="flex"]) {
   display: none !important;
 }
 
-/* === Tarjeta y botones de inicio de sesión (estética de la malla) === */
+/* === Tarjeta y botones de inicio de sesión === */
 .auth-modal-content {
   width: 100%;
   max-width: 380px;
