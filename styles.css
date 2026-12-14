@@ -160,6 +160,14 @@ h2, h3 {
   color: #cc0052;
 }
 
+/* Ajuste para semestres de años 6 y 7 (semestres 11-12 y 13-14) */
+.anio.anio6 .semestre,
+.anio.anio7 .semestre {
+  width: 146px;
+  min-width: 146px;
+  min-height: 320px;
+}
+
 /* === Lista vertical de ramos dentro del semestre === */
 .grid-asignaturas {
   display: flex;
@@ -243,19 +251,14 @@ h2, h3 {
   cursor: not-allowed;
 }
 
-/* === Ramos anuales (como Medicina Interna y otros anuales) === */
+/* === Ramos anuales largos (Medicina Interna e Internados en 6.º y 7.º año) === */
 .asignatura.anual,
-.asignatura.med-interna {
+.asignatura.med-interna,
+.asignatura.internado {
   width: calc(200% + 10px) !important;
   max-width: none !important;
-  min-height: 62px;
+  min-height: 64px;
   z-index: 2;
-}
-
-/* === Internados === */
-.asignatura.internado {
-  width: 100% !important;
-  min-height: 132px;
 }
 
 /* === Notas === */
