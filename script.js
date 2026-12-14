@@ -1,10 +1,11 @@
 const firebaseConfig = {
-  apiKey: "TU_API_KEY",
-  authDomain: "TU_PROYECTO.firebaseapp.com",
-  projectId: "TU_PROYECTO",
-  storageBucket: "TU_PROYECTO.appspot.com",
-  messagingSenderId: "TU_SENDER_ID",
-  appId: "TU_APP_ID"
+  apiKey: "AIzaSyDBGUDhaL8C5wbKUy5uRrXBWmo7BLSX7hc",
+  authDomain: "malla-interactiva-medicina-ua.firebaseapp.com",
+  projectId: "malla-interactiva-medicina-ua",
+  storageBucket: "malla-interactiva-medicina-ua.firebasestorage.app",
+  messagingSenderId: "744908706041",
+  appId: "1:744908706041:web:aca3de2275b7aa23f3d228",
+  measurementId: "G-VQSD46KWRK"
 };
 
 let asignaturas = [];
@@ -20,9 +21,10 @@ let db = null;
 let firebaseDisponible = false;
 
 function configurarFirebase() {
-  const configuracionValida = Object.values(firebaseConfig).every(
-    (valor) => valor && !valor.startsWith("TU_")
-  ) && typeof window.firebase !== "undefined";
+  const configuracionValida =
+    Object.values(firebaseConfig).every(
+      (valor) => valor && !String(valor).startsWith("TU_")
+    ) && typeof window.firebase !== "undefined";
 
   if (!configuracionValida) return false;
 
@@ -65,26 +67,37 @@ actualizarUIAuth(false);
 // CARGAR ASIGNATURAS
 // --------------------------------------------------
 
+async function obtenerDatosAsignaturas() {
+  const candidatos = ["datos.json", "data.json"];
+
+  for (const archivo of candidatos) {
+    try {
+      const respuesta = await fetch(archivo);
+      if (respuesta.ok) {
+        return await respuesta.json();
+      }
+    } catch (error) {
+      // Intenta con el siguiente archivo candidato
+    }
+  }
+
+  throw new Error("No se pudo cargar datos.json ni data.json");
+}
+
 async function iniciarMalla() {
   try {
-    const respuesta = await fetch("data.json");
-
-    if (!respuesta.ok) {
-      throw new Error("No se pudo cargar data.json");
-    }
-
-    const datos = await respuesta.json();
+    const datos = await obtenerDatosAsignaturas();
     asignaturas = Array.isArray(datos) ? datos : datos.asignaturas;
 
     if (!Array.isArray(asignaturas)) {
-      throw new Error("El formato de data.json no contiene asignaturas");
+      throw new Error("El formato del JSON no contiene asignaturas");
     }
 
     datosCargados = true;
 
     if (!firebaseDisponible) {
       mostrarErrorAuth(
-        "El acceso requiere configurar Firebase. Añade los datos de tu proyecto en script.js y habilita correo/contraseña en Firebase."
+        "El acceso requiere configurar Firebase. Revisa los datos de tu proyecto en script.js y habilita correo/contraseña en Firebase."
       );
       return;
     }
@@ -219,10 +232,13 @@ async function cargarEstadosGuardados(generacion = generacionCarga) {
         }
       });
 
-      await referencia.set({
-        estadoMalla: estados,
-        actualizado: firebase.firestore.FieldValue.serverTimestamp()
-      }, { merge: true });
+      await referencia.set(
+        {
+          estadoMalla: estados,
+          actualizado: firebase.firestore.FieldValue.serverTimestamp()
+        },
+        { merge: true }
+      );
 
       if (
         generacion !== generacionCarga ||
@@ -233,10 +249,11 @@ async function cargarEstadosGuardados(generacion = generacionCarga) {
     }
 
     return true;
-
   } catch (error) {
     console.error("Error al cargar el progreso:", error);
-    mostrarErrorAuth("No se pudo cargar tu progreso. Recarga la página e inténtalo nuevamente.");
+    mostrarErrorAuth(
+      "No se pudo cargar tu progreso. Recarga la página e inténtalo nuevamente."
+    );
     return false;
   }
 }
@@ -265,11 +282,16 @@ function guardarEstado() {
     }
 
     try {
-      await db.collection("usuarios").doc(uid).set({
-        estadoMalla: estadosParaGuardar,
-        actualizado: firebase.firestore.FieldValue.serverTimestamp()
-      }, { merge: true });
-
+      await db
+        .collection("usuarios")
+        .doc(uid)
+        .set(
+          {
+            estadoMalla: estadosParaGuardar,
+            actualizado: firebase.firestore.FieldValue.serverTimestamp()
+          },
+          { merge: true }
+        );
     } catch (error) {
       console.error("Error al guardar el progreso:", error);
       alert(
@@ -285,7 +307,9 @@ function guardarEstado() {
 
 async function loginConGoogle() {
   if (!firebaseDisponible) {
-    mostrarErrorAuth("El acceso no está configurado. Contacta con la administradora.");
+    mostrarErrorAuth(
+      "El acceso no está configurado. Contacta con la administradora."
+    );
     return;
   }
 
@@ -345,12 +369,17 @@ function mensajeErrorFirebase(error) {
     "auth/user-not-found": "No existe una cuenta con ese correo.",
     "auth/wrong-password": "La contraseña es incorrecta.",
     "auth/weak-password": "La contraseña debe tener al menos 6 caracteres.",
-    "auth/too-many-requests": "Demasiados intentos. Espera un momento e inténtalo nuevamente.",
-    "auth/network-request-failed": "No se pudo conectar. Comprueba tu conexión e inténtalo nuevamente.",
+    "auth/too-many-requests":
+      "Demasiados intentos. Espera un momento e inténtalo nuevamente.",
+    "auth/network-request-failed":
+      "No se pudo conectar. Comprueba tu conexión e inténtalo nuevamente.",
     "auth/popup-closed-by-user": "Se cerró la ventana de inicio de sesión."
   };
 
-  return mensajes[error.code] || "No se pudo completar el acceso. Inténtalo nuevamente.";
+  return (
+    mensajes[error.code] ||
+    "No se pudo completar el acceso. Inténtalo nuevamente."
+  );
 }
 
 // --------------------------------------------------
@@ -539,9 +568,8 @@ function actualizarAvance() {
     (estado) => estado.completado
   ).length;
 
-  const porcentaje = total > 0
-    ? Math.round((completadas / total) * 100)
-    : 0;
+  const porcentaje =
+    total > 0 ? Math.round((completadas / total) * 100) : 0;
 
   const textoPorcentaje = document.getElementById("porcentaje");
   const barraProgreso = document.querySelector(".progreso");
@@ -559,9 +587,10 @@ function actualizarAvance() {
     .map((estado) => parseFloat(estado.nota))
     .filter((nota) => !isNaN(nota));
 
-  const promedio = notas.length > 0
-    ? (notas.reduce((suma, nota) => suma + nota, 0) / notas.length).toFixed(2)
-    : "—";
+  const promedio =
+    notas.length > 0
+      ? (notas.reduce((suma, nota) => suma + nota, 0) / notas.length).toFixed(2)
+      : "—";
 
   const elementoPromedio = document.querySelector("#promedio-general span");
 
