@@ -489,22 +489,20 @@ function renderMalla() {
   Object.keys(anios)
     .sort((a, b) => Number(a) - Number(b))
     .forEach((anio) => {
+      const anioNum = Number(anio);
       const columnaAnio = document.createElement("div");
-      columnaAnio.className = `anio anio${anio}`;
+      columnaAnio.className = `anio anio${anioNum}`;
 
       const tituloAnio = document.createElement("h2");
-      tituloAnio.textContent = `Año ${anio}`;
+      tituloAnio.textContent = `Año ${anioNum}`;
       columnaAnio.appendChild(tituloAnio);
 
       const gridSemestres = document.createElement("div");
       gridSemestres.className = "grid-anio";
 
-      // Asegura que los dos semestres de cada año existan en orden
-      const primerSemestre = (Number(anio) - 1) * 2 + 1;
+      const primerSemestre = (anioNum - 1) * 2 + 1;
       const segundoSemestre = primerSemestre + 1;
-      const semestresDelAnio = [primerSemestre, segundoSemestre].filter(
-        (s) => anios[anio][s]
-      );
+      const semestresDelAnio = [primerSemestre, segundoSemestre];
 
       semestresDelAnio.forEach((semestre) => {
         const columnaSemestre = document.createElement("div");
@@ -517,7 +515,9 @@ function renderMalla() {
         const listaAsignaturas = document.createElement("div");
         listaAsignaturas.className = "grid-asignaturas";
 
-        anios[anio][semestre].forEach((asignatura) => {
+        const ramosDelSemestre = anios[anio][semestre] || [];
+
+        ramosDelSemestre.forEach((asignatura) => {
           const estado = estados[asignatura.id] || {
             completado: false,
             nota: ""
@@ -571,7 +571,6 @@ function renderMalla() {
             tarjeta.addEventListener("click", (event) => {
               if (event.target === inputNota) return;
 
-              // Si ya está completado, al tocarlo se desmarca para poder re-editar si se desea
               if (estado.completado) {
                 estados[asignatura.id].completado = false;
                 guardarEstado();
@@ -579,7 +578,6 @@ function renderMalla() {
                 return;
               }
 
-              // Si aún no está completado, pide/valida nota entre 1.0 y 7.0 para aprobar
               if (!tieneNotaValida(estados[asignatura.id].nota)) {
                 inputNota.classList.add("visible");
                 inputNota.focus();
