@@ -428,17 +428,10 @@ function esInternado(asignatura) {
 }
 
 function esRamoAnual(asignatura) {
-  const sem = Array.isArray(asignatura.semestre)
-    ? asignatura.semestre[0]
-    : asignatura.semestre;
-
   return (
     asignatura.anual === true ||
     esMedicinaInterna(asignatura) ||
-    esInternado(asignatura) ||
-    sem === 5 ||
-    sem === 11 ||
-    sem === 13
+    esInternado(asignatura)
   );
 }
 
