@@ -219,7 +219,7 @@ h2, h3 {
   margin-top: 1px;
 }
 
-/* === Estados (exactos a tu estilo anterior) === */
+/* === Estados === */
 .asignatura.completado {
   background-color: #ff66a3;
   text-decoration: none;
@@ -253,7 +253,7 @@ h2, h3 {
 .asignatura.anual,
 .asignatura.med-interna,
 .asignatura.internado {
-  width: 198px !important;
+  width: 194px !important;
   max-width: none !important;
   min-height: 52px;
   font-size: 0.54em;
