@@ -189,7 +189,7 @@ h2, h3 {
   white-space: normal;
   line-height: 1.1em;
   word-break: break-word;
-  width: 92px;
+  width: 90px;
   min-height: 49px;
   box-sizing: border-box;
   display: flex;
@@ -198,6 +198,12 @@ h2, h3 {
   align-items: center;
   cursor: pointer;
   color: #000000;
+}
+
+.asignatura:not(.anual):not(.med-interna):not(.internado) {
+  width: 90px !important;
+  max-width: 90px !important;
+  flex: 0 0 auto;
 }
 
 /* Título de asignatura */
@@ -254,8 +260,9 @@ h2, h3 {
 .asignatura.med-interna,
 .asignatura.internado {
   width: 194px !important;
-  max-width: none !important;
+  max-width: 194px !important;
   min-height: 52px;
+  flex: 0 0 auto;
   font-size: 0.54em;
   white-space: normal;
   display: flex;
@@ -265,7 +272,7 @@ h2, h3 {
   text-align: center;
   word-break: break-word;
   line-height: 1.15;
-  z-index: 2;
+  z-index: 5;
 }
 
 /* === Input nota === */
